@@ -1,6 +1,6 @@
 # secure-landing-zone
 
-A production-style **AWS landing zone** for Kubernetes workloads, with a **secure software supply chain** and an **AI cost-anomaly bot**. Modules are Terraform, environments are **Terragrunt** (dev, staging, prod), and CI holds **no stored cloud keys**.
+An **AWS landing zone** for Kubernetes workloads, with a **secure software supply chain** and an **AI cost-anomaly bot**. Modules are Terraform, environments are **Terragrunt** (dev, staging, prod), and CI holds **no stored cloud keys**.
 
 ```
  GitHub Actions ──OIDC token──► AWS STS ──► short-lived role
