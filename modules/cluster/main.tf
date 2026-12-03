@@ -14,8 +14,15 @@ terraform {
   }
 }
 
+data "aws_region" "current" {}
+
+# Allowlist zones a, b and c so a newly launched AZ can't silently change subnet placement.
 data "aws_availability_zones" "available" {
   state = "available"
+  filter {
+    name   = "zone-name"
+    values = [for s in ["a", "b", "c"] : "${data.aws_region.current.name}${s}"]
+  }
 }
 
 locals {

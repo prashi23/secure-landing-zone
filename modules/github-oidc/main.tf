@@ -76,6 +76,7 @@ resource "aws_iam_role_policy" "state" {
 # Apply: admin, but only reachable through the protected environment.
 # Tighten to a custom policy once the set of services is stable.
 resource "aws_iam_role_policy_attachment" "apply_admin" {
+  # checkov:skip=CKV_AWS_274:Deliberate for v1; reachable only from reviewed GitHub environments. Least-privilege policy is on the roadmap.
   role       = aws_iam_role.ci["apply"].name
   policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }

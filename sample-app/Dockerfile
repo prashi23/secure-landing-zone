@@ -1,3 +1,4 @@
+# checkov:skip=CKV_DOCKER_2:Distroless has no shell for a HEALTHCHECK; Kubernetes liveness/readiness probes check /healthz.
 FROM golang:1.23 AS build
 WORKDIR /src
 COPY go.mod main.go ./

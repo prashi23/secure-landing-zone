@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths: ["live/**", "modules/**", "bootstrap/**", "cost-bot/**", ".github/workflows/terraform.yaml"]
+  # checkov:skip=CKV_GHA_7:The only input is a fixed choice of environment; prod still needs a reviewer.
   workflow_dispatch:
     inputs:
       env:

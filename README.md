@@ -36,7 +36,7 @@ An **AWS landing zone** for Kubernetes workloads, with a **secure software suppl
 
 ## Cost warning
 
-Each environment creates real, billable resources. dev and staging cost about **$73/month** for the EKS control plane plus about **$33/month** for one NAT gateway, plus nodes. prod runs three NAT gateways (about $100/month). Apply only what you need, usually just dev. The budget module emails you before surprises. Run `make destroy ENV=dev` when you're done. Everything except `apply` (tests, `validate`, CI static checks) is free.
+Each environment creates real, billable resources. dev and staging cost about **$73/month** for the EKS control plane plus about **$33/month** for one NAT gateway, plus nodes. prod runs three NAT gateways (about $100/month). The cost bot's KMS key adds about $1/month per environment. Apply only what you need, usually just dev. The budget module emails you before surprises. Run `make destroy ENV=dev` when you're done. Everything except `apply` (tests, `validate`, CI static checks) is free.
 
 ## Quick start
 

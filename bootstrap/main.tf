@@ -23,6 +23,9 @@ provider "aws" {
 data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "state" {
+  # checkov:skip=CKV_AWS_144:Single-region project; versioning covers bad applies, replication would double the cost.
+  # checkov:skip=CKV_AWS_18:Access to state is already recorded by CloudTrail; a log bucket adds a second bucket to manage.
+  # checkov:skip=CKV2_AWS_62:Nothing consumes state-bucket events.
   bucket = "${var.name}-tfstate-${data.aws_caller_identity.current.account_id}"
 }
 
@@ -36,6 +39,18 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
   rule {
     apply_server_side_encryption_by_default { sse_algorithm = "aws:kms" }
     bucket_key_enabled = true
+  }
+}
+
+# Keep old state versions for 90 days (enough to roll back a bad apply), then expire them.
+resource "aws_s3_bucket_lifecycle_configuration" "state" {
+  bucket = aws_s3_bucket.state.id
+  rule {
+    id     = "expire-old-state-versions"
+    status = "Enabled"
+    filter {}
+    noncurrent_version_expiration { noncurrent_days = 90 }
+    abort_incomplete_multipart_upload { days_after_initiation = 7 }
   }
 }
 
