@@ -47,7 +47,7 @@ make validate                               # terragrunt validate, every unit in
 make graph ENV=dev                          # show unit order: cluster -> karpenter, budget, cost-bot
 
 # One-time, with your own AWS admin credentials:
-make bootstrap REPO=<your-github-user>/secure-landing-zone
+make bootstrap REPO=prashi23/secure-landing-zone   # or your fork
 #  then in GitHub, repo variables: AWS_PLAN_ROLE_ARN, AWS_APPLY_ROLE_ARN, TF_STATE_BUCKET,
 #  API_ALLOWED_CIDRS (your IP/32), ALERT_EMAILS; environments dev, staging, prod
 #  (add required reviewers and a main-only branch rule to staging and prod).

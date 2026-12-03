@@ -135,9 +135,9 @@ def test_supply_chain_order_and_policy(data):
     assert all(p["runs_on"] == "main only" for p in sc["pipeline"][2:])
     k = sc["kyverno"]
     assert k["issuer"] == "https://token.actions.githubusercontent.com"
-    assert k["subject"].startswith("https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml")
+    assert k["subject"].startswith("https://github.com/prashi23/secure-landing-zone/.github/workflows/image.yaml")
     assert (k["kind"], k["action"], k["failure_policy"]) == ("ImageValidatingPolicy", "Deny", "Fail")
-    assert k["images"] == "ghcr.io/GITHUB_OWNER/*" and k["rekor"] == "https://rekor.sigstore.dev"
+    assert k["images"] == "ghcr.io/prashi23/*" and k["rekor"] == "https://rekor.sigstore.dev"
     assert k["build_type"] == "https://actions.github.io/buildtypes/workflow/v1" and k["mutate_digest"]
 
 

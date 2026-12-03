@@ -295,7 +295,7 @@ function renderSupply(d) {
 
   const k = sc.kyverno;
   document.getElementById("kyverno-note").textContent =
-    `Kyverno ${k.kind} ${k.policy} (${k.source}). GITHUB_OWNER is a placeholder you replace with your GitHub user.`;
+    `Kyverno ${k.kind} ${k.policy} (${k.source}). If you fork this repo, change the owner (prashi23) to your GitHub user.`;
   const dl = document.getElementById("kyverno");
   const rows = [
     ["Mode", `${k.action}: unsigned or unverified Pods are rejected`],
