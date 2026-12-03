@@ -1,0 +1,5 @@
+{
+  "_note": "Demo text written in the format the cost bot's system prompt asks for. Not a live model response. The generator feeds it to cost_bot.explain.explain() through a fake client.",
+  "2026-11-16": "*~$423/month if this continues.* *Amazon Elastic Compute Cloud - Compute* is $19.80 yesterday vs $5.70/day normal (+$14.10, +247%).\nLikely cause: Karpenter could not get spot capacity and launched on-demand nodes, or a new workload scaled the node pool. Check: Cost Explorer -> EC2-Instances -> group by *Purchase option* for the day, and `kubectl get nodeclaims -o wide` for capacity type.",
+  "2026-11-27": "*~$239/month if this continues.* *EC2 - Other* is $9.65 yesterday vs $1.70/day normal (+$7.95, +468%).\nLikely cause: NAT gateway data processing, often pods pulling large images or calling S3 through NAT instead of a VPC endpoint. Check: Cost Explorer -> EC2-Other -> group by *Usage type* (look for `NatGateway-Bytes`), then VPC flow logs for the top talkers."
+}

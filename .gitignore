@@ -8,6 +8,7 @@ crash.log
 tfplan
 plan.txt
 cost-bot/dist/
+console/dist/
 __pycache__/
 .venv/
 .pytest_cache/

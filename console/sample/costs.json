@@ -1,0 +1,3927 @@
+{
+ "_synthetic": "Synthetic sample data shaped like a Cost Explorer GetCostAndUsage response (DAILY, GroupBy SERVICE). Not from a real account.",
+ "GroupDefinitions": [
+  {
+   "Type": "DIMENSION",
+   "Key": "SERVICE"
+  }
+ ],
+ "ResultsByTime": [
+  {
+   "TimePeriod": {
+    "Start": "2026-10-17",
+    "End": "2026-10-18"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.3042",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7347",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3863",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9067",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0346",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-18",
+    "End": "2026-10-19"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.6693",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.8369",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3567",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8301",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0320",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-19",
+    "End": "2026-10-20"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.8004",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6753",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3855",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8603",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0315",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-20",
+    "End": "2026-10-21"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.2598",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6049",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4392",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9672",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0340",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-21",
+    "End": "2026-10-22"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.1312",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7033",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4610",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8709",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0276",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-22",
+    "End": "2026-10-23"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.9201",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6844",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3886",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8502",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0265",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-23",
+    "End": "2026-10-24"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.5578",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7885",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3862",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9274",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0390",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-24",
+    "End": "2026-10-25"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.6350",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5585",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4325",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0541",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0238",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-25",
+    "End": "2026-10-26"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.8269",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7400",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4316",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9037",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0330",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-26",
+    "End": "2026-10-27"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.3499",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.8494",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3710",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0005",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0310",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-27",
+    "End": "2026-10-28"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.3892",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.8253",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4015",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9554",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0319",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-28",
+    "End": "2026-10-29"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.7533",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.9148",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4617",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9167",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0304",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-29",
+    "End": "2026-10-30"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.8288",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.8381",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3890",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0219",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0257",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-30",
+    "End": "2026-10-31"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.7611",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7927",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4583",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9769",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0248",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-10-31",
+    "End": "2026-11-01"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.2305",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7426",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4050",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.7680",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0292",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-01",
+    "End": "2026-11-02"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.3858",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7671",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4421",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9211",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0263",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-02",
+    "End": "2026-11-03"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.5883",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6144",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3992",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0714",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0356",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-03",
+    "End": "2026-11-04"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.4661",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6870",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4033",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9987",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0336",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-04",
+    "End": "2026-11-05"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.2885",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6805",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3959",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.1022",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0296",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-05",
+    "End": "2026-11-06"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.9164",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5246",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4804",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9740",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0309",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-06",
+    "End": "2026-11-07"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.1591",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5687",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4080",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0132",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0295",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-07",
+    "End": "2026-11-08"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.7151",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7858",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4494",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8938",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0400",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-08",
+    "End": "2026-11-09"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.2252",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6793",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3578",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0126",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0292",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-09",
+    "End": "2026-11-10"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.4369",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5022",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3796",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0404",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0334",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-10",
+    "End": "2026-11-11"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.3418",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7212",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4219",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9759",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0410",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-11",
+    "End": "2026-11-12"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.1341",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7621",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4039",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8883",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0134",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-12",
+    "End": "2026-11-13"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.8011",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7878",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4400",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9117",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0281",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-13",
+    "End": "2026-11-14"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.1916",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7504",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.5109",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8860",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0355",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-14",
+    "End": "2026-11-15"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.4605",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6856",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4316",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9479",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0333",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-15",
+    "End": "2026-11-16"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.0203",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7511",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4116",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.7180",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0228",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-16",
+    "End": "2026-11-17"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "19.8000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7744",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3995",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8340",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0226",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-17",
+    "End": "2026-11-18"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "17.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.9454",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4628",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9718",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0419",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-18",
+    "End": "2026-11-19"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "7.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5653",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4118",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8549",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0421",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-19",
+    "End": "2026-11-20"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.3114",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6766",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4223",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.8326",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0322",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-20",
+    "End": "2026-11-21"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.1558",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5430",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4246",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9614",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0314",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-21",
+    "End": "2026-11-22"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.7065",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.5817",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4306",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9748",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0312",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-22",
+    "End": "2026-11-23"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.4742",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7592",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3959",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9117",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0312",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-23",
+    "End": "2026-11-24"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.6429",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6281",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4089",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0732",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0362",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-24",
+    "End": "2026-11-25"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.0512",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7881",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3732",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9563",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0294",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-25",
+    "End": "2026-11-26"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.0590",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6144",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4417",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9403",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0293",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-26",
+    "End": "2026-11-27"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.5988",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.7890",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4022",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0450",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0308",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-27",
+    "End": "2026-11-28"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.8557",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "9.6500",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.3591",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0088",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0358",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-28",
+    "End": "2026-11-29"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "4.8866",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.3000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.2947",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0493",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0324",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-29",
+    "End": "2026-11-30"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "5.3901",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.8694",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4238",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.9315",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0321",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  },
+  {
+   "TimePeriod": {
+    "Start": "2026-11-30",
+    "End": "2026-12-01"
+   },
+   "Total": {},
+   "Groups": [
+    {
+     "Keys": [
+      "Amazon Elastic Compute Cloud - Compute"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "6.2993",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "EC2 - Other"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.6523",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Elastic Container Service for Kubernetes"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "2.4000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Storage Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.4651",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AmazonCloudWatch"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "1.0108",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "AWS Key Management Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.1000",
+       "Unit": "USD"
+      }
+     }
+    },
+    {
+     "Keys": [
+      "Amazon Simple Queue Service"
+     ],
+     "Metrics": {
+      "UnblendedCost": {
+       "Amount": "0.0375",
+       "Unit": "USD"
+      }
+     }
+    }
+   ],
+   "Estimated": false
+  }
+ ],
+ "DimensionValueAttributes": []
+}

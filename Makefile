@@ -2,13 +2,33 @@ ENV ?= dev
 ENVS := dev staging prod
 UNIT_DIR = live/$(ENV)/us-east-1
 
-.PHONY: help test cost-bot-zip fmt validate bootstrap plan apply destroy karpenter-apply graph
+.PHONY: help test lint cost-bot-zip fmt validate bootstrap plan apply destroy karpenter-apply graph \
+	console-data console-dist console
 
 help:  ## show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
-test:  ## cost-bot unit tests
+test:  ## cost-bot and console generator unit tests
 	cd cost-bot && uv run pytest -q
+	uv run --project cost-bot pytest -q console/tests
+
+lint:  ## ruff on the cost bot and the console generator
+	cd cost-bot && uv run ruff check .
+	uv run --project cost-bot ruff check console
+
+# Static web console. The generator runs the cost bot's own code, so it uses the cost-bot uv project.
+CONSOLE_DIST = console/dist
+CONSOLE_PORT ?= 8090
+
+console-data:  ## build console/dist/data.json from the repo + sample costs (LIVE=1: real Cost Explorer)
+	uv run --project cost-bot python console/generate.py --out $(CONSOLE_DIST)/data.json $(if $(LIVE),--live)
+
+console-dist: console-data  ## build console/dist/ as a self-contained static site (relative paths only)
+	cp console/web/index.html console/web/styles.css console/web/app.js $(CONSOLE_DIST)/
+
+console: console-dist  ## build the console and serve it on http://localhost:8090
+	@echo "serving $(CONSOLE_DIST) on http://localhost:$(CONSOLE_PORT)/"
+	python3 -m http.server $(CONSOLE_PORT) --bind 127.0.0.1 --directory $(CONSOLE_DIST)
 
 cost-bot-zip:  ## package the Lambda (arm64, Python 3.13) into cost-bot/dist/cost-bot.zip
 	rm -rf cost-bot/dist && mkdir -p cost-bot/dist/pkg

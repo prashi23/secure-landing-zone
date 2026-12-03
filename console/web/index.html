@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>secure-landing-zone console</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="ident">
+        <h1 class="mono">secure-landing-zone</h1>
+        <p class="tagline" id="tagline">AWS landing zone for Kubernetes: keyless CI, signed images, cost-anomaly bot.</p>
+      </div>
+      <p class="badge" id="badge">Demo · sample cost data</p>
+    </div>
+    <nav class="wrap jump" aria-label="Sections">
+      <ul>
+        <li><a href="#envs">Environments</a></li>
+        <li><a href="#costs">Cost anomalies</a></li>
+        <li><a href="#supply">Supply chain</a></li>
+        <li><a href="#guardrails">Guardrails</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="status" id="status" role="status">Loading data.json…</p>
+
+    <section id="envs" aria-labelledby="envs-h" hidden>
+      <div class="sec-head">
+        <h2 id="envs-h">Environments</h2>
+        <p class="sec-note">Parsed from <code>live/*/env.hcl</code> and <code>.github/workflows/terraform.yaml</code>.</p>
+      </div>
+      <div class="env-grid" id="env-grid"></div>
+      <div class="units" id="units"></div>
+    </section>
+
+    <section id="costs" aria-labelledby="costs-h" hidden>
+      <div class="sec-head">
+        <h2 id="costs-h">Cost anomalies</h2>
+        <p class="sec-note" id="costs-note"></p>
+      </div>
+      <div class="cost-layout">
+        <figure class="card chart" id="chart">
+          <figcaption class="chart-cap">
+            <span id="chart-cap"></span>
+            <button type="button" class="toggle" id="table-toggle" aria-expanded="false" aria-controls="cost-table-wrap">Show data table</button>
+          </figcaption>
+          <div class="legend" aria-hidden="true">
+            <span class="lg lg-base">Baseline only, not checked</span>
+            <span class="lg lg-flag">Flagged by detect()</span>
+          </div>
+          <div id="rows"></div>
+          <div class="axis" id="axis" aria-hidden="true"></div>
+          <div class="table-wrap" id="cost-table-wrap" hidden role="region" aria-labelledby="cost-table-cap" tabindex="0">
+            <table id="cost-table"><caption id="cost-table-cap"></caption></table>
+          </div>
+        </figure>
+        <div class="anoms">
+          <h3 class="col-h">Flagged days</h3>
+          <div id="anom-list"></div>
+          <p class="fallback-note" id="fallback-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="supply" aria-labelledby="supply-h" hidden>
+      <div class="sec-head">
+        <h2 id="supply-h">Supply chain</h2>
+        <p class="sec-note">Steps from <code>.github/workflows/image.yaml</code>, in the order they run.</p>
+      </div>
+      <ol class="pipeline" id="pipeline"></ol>
+      <p class="pipe-note" id="pipe-note"></p>
+      <div class="kyverno">
+        <h3>Admission rule</h3>
+        <p class="sec-note" id="kyverno-note"></p>
+        <dl class="kv kv-wide" id="kyverno"></dl>
+      </div>
+    </section>
+
+    <section id="guardrails" aria-labelledby="guard-h" hidden>
+      <div class="sec-head">
+        <h2 id="guard-h">Guardrails</h2>
+        <p class="sec-note">Each line is matched in the source when the data is generated; a missing match fails the build.</p>
+      </div>
+      <ul class="guards" id="guards"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p id="foot">Built by <code>console/generate.py</code>.</p>
+  </footer>
+</body>
+</html>

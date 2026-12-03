@@ -41,7 +41,8 @@ Each environment creates real, billable resources. dev and staging cost about **
 ## Quick start
 
 ```bash
-make test                                   # cost-bot unit tests
+make console                                # web console on http://localhost:8090 (sample cost data, no AWS)
+make test                                   # cost-bot + console generator unit tests
 make validate                               # terragrunt validate, every unit in every env, no AWS needed
 make graph ENV=dev                          # show unit order: cluster -> karpenter, budget, cost-bot
 
@@ -55,6 +56,19 @@ export TF_STATE_BUCKET=<bootstrap output> API_ALLOWED_CIDRS=<your-ip>/32 ALERT_E
 make plan ENV=dev
 make apply ENV=dev && make karpenter-apply ENV=dev
 ```
+
+## Console
+
+![Console](docs/screenshot.png)
+
+A static page that shows the environments, the cost bot's anomaly checks, the image pipeline and the guardrails. `console/generate.py` builds `data.json` from the repo itself: it parses `live/*/env.hcl` and the workflows, and runs the cost bot's real `detect()` and `explain()` over the synthetic sample in `console/sample/costs.json`. The explanations are recorded demo text, labelled as such.
+
+```bash
+make console-dist        # writes console/dist/ (index.html, styles.css, app.js, data.json); relative paths, works under any subpath
+make console-data LIVE=1 # use real Cost Explorer data instead (needs AWS credentials; explanations fall back to raw numbers)
+```
+
+`console/dist/` is not committed; rebuild it with `make console-dist`.
 
 ## Terragrunt layout
 

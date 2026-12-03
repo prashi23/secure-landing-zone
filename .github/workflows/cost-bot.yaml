@@ -2,10 +2,10 @@ name: cost-bot
 
 on:
   pull_request:
-    paths: ["cost-bot/**"]
+    paths: ["cost-bot/**", "console/**", "live/**", "modules/**", "bootstrap/**", "k8s/**", ".github/workflows/**"]
   push:
     branches: [main]
-    paths: ["cost-bot/**"]
+    paths: ["cost-bot/**", "console/**", "live/**", "modules/**", "bootstrap/**", "k8s/**", ".github/workflows/**"]
 
 permissions:
   contents: read
@@ -23,3 +23,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv run ruff check .
       - run: uv run pytest -q
+      - name: console generator (lint + tests)
+        working-directory: .
+        run: |
+          uv run --project cost-bot ruff check console
+          uv run --project cost-bot pytest -q console/tests

@@ -1,0 +1,2 @@
+# Same rules as the cost bot.
+extend = "../cost-bot/pyproject.toml"
