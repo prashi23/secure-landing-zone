@@ -1,7 +1,9 @@
 # One-time bootstrap, applied locally with your own admin credentials:
 #   - S3 bucket for Terraform state (versioned, encrypted, private, native S3 locking)
 #   - GitHub OIDC provider + two roles: read-only "plan" for pull requests and
-#     "apply" for the main branch behind a protected GitHub environment.
+#     "apply" for jobs in the dev / staging / prod GitHub environments.
+# This stays plain Terraform on purpose: it creates the bucket every Terragrunt unit
+# stores its state in, so it cannot keep its own state there.
 # After this, CI never needs stored AWS keys.
 
 terraform {
@@ -77,6 +79,6 @@ output "plan_role_arn" {
 }
 
 output "apply_role_arn" {
-  description = "Set as GitHub environment variable AWS_APPLY_ROLE_ARN (environment: production)"
+  description = "Set as GitHub repo variable AWS_APPLY_ROLE_ARN (used by the dev, staging and prod environments)"
   value       = module.github_oidc.apply_role_arn
 }

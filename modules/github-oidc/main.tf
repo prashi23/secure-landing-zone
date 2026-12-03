@@ -2,8 +2,8 @@
 #
 # Trust is pinned to one repository AND to a context:
 #   plan role:  pull requests only (read-only permissions)
-#   apply role: the "production" GitHub environment only, which you protect with
-#               required reviewers and a main-branch rule in the repo settings.
+#   apply role: only jobs running in the dev, staging or prod GitHub environments.
+#               Protect staging and prod with required reviewers and a main-branch rule.
 
 terraform {
   required_providers {
@@ -19,7 +19,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 data "aws_iam_policy_document" "trust" {
   for_each = {
     plan  = ["repo:${var.github_repo}:pull_request"]
-    apply = ["repo:${var.github_repo}:environment:production"]
+    apply = [for env in var.environments : "repo:${var.github_repo}:environment:${env}"]
   }
 
   statement {

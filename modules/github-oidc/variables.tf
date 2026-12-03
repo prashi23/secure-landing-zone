@@ -7,6 +7,12 @@ variable "github_repo" {
   type        = string
 }
 
+variable "environments" {
+  description = "GitHub environments whose jobs may assume the apply role"
+  type        = list(string)
+  default     = ["dev", "staging", "prod"]
+}
+
 variable "state_bucket" {
   description = "ARN of the Terraform state bucket"
   type        = string

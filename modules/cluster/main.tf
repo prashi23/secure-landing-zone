@@ -1,13 +1,15 @@
-# VPC + EKS + Karpenter, using the community modules most teams run in production.
+# VPC + EKS + Karpenter IAM/queue, using the community modules most teams run in production.
 #
 # Cost (us-east-1, rough): EKS control plane ~$73/month, one NAT gateway ~$33/month,
 # plus whatever nodes Karpenter launches (spot Graviton by default). Run `terraform destroy`
 # when you are done demoing.
+#
+# The Karpenter Helm chart is installed by modules/karpenter, a separate unit that runs
+# after this one (it needs the cluster endpoint to configure the Helm provider).
 
 terraform {
   required_providers {
-    aws  = { source = "hashicorp/aws", version = "~> 5.80" }
-    helm = { source = "hashicorp/helm", version = "~> 2.16" }
+    aws = { source = "hashicorp/aws", version = "~> 5.80" }
   }
 }
 
@@ -106,22 +108,4 @@ module "karpenter" {
   node_iam_role_additional_policies = {
     AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
-}
-
-resource "helm_release" "karpenter" {
-  namespace  = "kube-system"
-  name       = "karpenter"
-  repository = "oci://public.ecr.aws/karpenter"
-  chart      = "karpenter"
-  version    = var.karpenter_version
-  wait       = true
-
-  values = [yamlencode({
-    nodeSelector = { "karpenter.sh/controller" = "true" }
-    settings = {
-      clusterName       = module.eks.cluster_name
-      clusterEndpoint   = module.eks.cluster_endpoint
-      interruptionQueue = module.karpenter.queue_name
-    }
-  })]
 }

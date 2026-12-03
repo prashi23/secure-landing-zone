@@ -2,17 +2,28 @@ name: terraform
 
 on:
   pull_request:
-    paths: ["envs/**", "modules/**", "bootstrap/**", "cost-bot/**", ".github/workflows/terraform.yaml"]
+    paths: ["live/**", "modules/**", "bootstrap/**", "cost-bot/**", ".github/workflows/terraform.yaml"]
   push:
     branches: [main]
-    paths: ["envs/**", "modules/**", "cost-bot/**"]
+    paths: ["live/**", "modules/**", "cost-bot/**"]
+  workflow_dispatch:
+    inputs:
+      env:
+        description: Environment to apply
+        type: choice
+        options: [staging, prod]
 
 permissions:
   contents: read
 
 env:
   TF_VERSION: 1.11.4
+  TG_VERSION: 1.0.7
   TF_IN_AUTOMATION: "true"
+  TG_NON_INTERACTIVE: "true"
+  TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET || 'validate-only' }}
+  API_ALLOWED_CIDRS: ${{ vars.API_ALLOWED_CIDRS || '203.0.113.10/32' }}
+  ALERT_EMAILS: ${{ vars.ALERT_EMAILS || 'you@example.com' }}
 
 jobs:
   static:
@@ -24,20 +35,24 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: ${{ env.TF_VERSION }}
-      - uses: astral-sh/setup-uv@v6
-      - name: Build cost-bot zip
-        run: make cost-bot-zip
-      - name: fmt
-        run: terraform fmt -check -recursive
-      - name: validate
+          terraform_wrapper: false
+      - name: Install terragrunt
         run: |
-          for dir in bootstrap envs/dev; do
-            terraform -chdir=$dir init -backend=false -input=false
-            terraform -chdir=$dir validate
-          done
+          curl -sSL -o terragrunt "https://github.com/gruntwork-io/terragrunt/releases/download/v${TG_VERSION}/terragrunt_linux_amd64"
+          sudo install terragrunt /usr/local/bin/terragrunt
+      - uses: astral-sh/setup-uv@v6
+      - run: make cost-bot-zip
+      - name: fmt
+        run: |
+          terraform fmt -check -recursive
+          terragrunt hcl fmt --check --working-dir live
+      - name: validate bootstrap
+        run: terraform -chdir=bootstrap init -backend=false && terraform -chdir=bootstrap validate
+      - name: validate every unit in every environment (no AWS access needed)
+        run: make validate
       - uses: terraform-linters/setup-tflint@v4
       - name: tflint
-        run: tflint --recursive
+        run: tflint --recursive --chdir modules
       - name: checkov (IaC security scan)
         uses: bridgecrewio/checkov-action@v12
         with:
@@ -46,11 +61,15 @@ jobs:
           soft_fail: false
           skip_check: CKV_TF_1   # module sources are pinned by registry version, not commit hash
 
-  # Runs only when the AWS roles exist (repo variable set after bootstrap).
+  # Plans every environment on a PR, with the read-only role. Skipped until bootstrap is done.
   plan:
     if: github.event_name == 'pull_request' && vars.AWS_PLAN_ROLE_ARN != ''
     needs: static
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, staging, prod]
     permissions:
       contents: read
       id-token: write        # mint the OIDC token; no AWS keys stored anywhere
@@ -66,37 +85,43 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - name: Install terragrunt
+        run: |
+          curl -sSL -o terragrunt "https://github.com/gruntwork-io/terragrunt/releases/download/v${TG_VERSION}/terragrunt_linux_amd64"
+          sudo install terragrunt /usr/local/bin/terragrunt
       - uses: astral-sh/setup-uv@v6
       - run: make cost-bot-zip
       - name: plan
-        working-directory: envs/dev
-        env:
-          TF_VAR_api_allowed_cidrs: ${{ vars.API_ALLOWED_CIDRS }}
-          TF_VAR_alert_emails: ${{ vars.ALERT_EMAILS }}
-          STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
-        run: |
-          terraform init -input=false -backend-config="bucket=${STATE_BUCKET}"
-          terraform plan -input=false -lock=false -no-color -out=tfplan | tee plan.txt
+        working-directory: live/${{ matrix.env }}
+        run: terragrunt run --all -- plan -lock=false -no-color 2>&1 | tee plan.txt
       - name: comment plan
         uses: actions/github-script@v7
+        env:
+          ENV_NAME: ${{ matrix.env }}
         with:
           script: |
             const fs = require('fs');
-            const plan = fs.readFileSync('envs/dev/plan.txt', 'utf8').slice(-60000);
+            const env = process.env.ENV_NAME;
+            const plan = fs.readFileSync(`live/${env}/plan.txt`, 'utf8').slice(-60000);
             await github.rest.issues.createComment({
               ...context.repo, issue_number: context.issue.number,
-              body: "### terraform plan (envs/dev)\n```\n" + plan + "\n```",
+              body: `### terragrunt plan (${env})\n\`\`\`\n${plan}\n\`\`\``,
             });
 
+  # dev applies on every merge to main; staging/prod only via "Run workflow",
+  # and the prod environment requires a reviewer to approve before this job starts.
   apply:
-    if: github.event_name == 'push' && vars.AWS_PLAN_ROLE_ARN != ''
+    if: vars.AWS_APPLY_ROLE_ARN != '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: static
     runs-on: ubuntu-latest
-    environment: production   # required reviewers gate this job; the AWS role trusts only this environment
+    environment: ${{ github.event_name == 'push' && 'dev' || inputs.env }}
+    concurrency: terragrunt-${{ github.event_name == 'push' && 'dev' || inputs.env }}
     permissions:
       contents: read
       id-token: write
-    concurrency: terraform-dev
+    env:
+      TARGET_ENV: ${{ github.event_name == 'push' && 'dev' || inputs.env }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,14 +133,13 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - name: Install terragrunt
+        run: |
+          curl -sSL -o terragrunt "https://github.com/gruntwork-io/terragrunt/releases/download/v${TG_VERSION}/terragrunt_linux_amd64"
+          sudo install terragrunt /usr/local/bin/terragrunt
       - uses: astral-sh/setup-uv@v6
       - run: make cost-bot-zip
-      - name: apply
-        working-directory: envs/dev
-        env:
-          TF_VAR_api_allowed_cidrs: ${{ vars.API_ALLOWED_CIDRS }}
-          TF_VAR_alert_emails: ${{ vars.ALERT_EMAILS }}
-          STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
-        run: |
-          terraform init -input=false -backend-config="bucket=${STATE_BUCKET}"
-          terraform apply -input=false -auto-approve
+      - name: apply (units run in dependency order: cluster before karpenter)
+        working-directory: live/${{ env.TARGET_ENV }}
+        run: terragrunt run --all -- apply -auto-approve

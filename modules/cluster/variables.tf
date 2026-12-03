@@ -12,11 +12,6 @@ variable "kubernetes_version" {
   default = "1.31"
 }
 
-variable "karpenter_version" {
-  type    = string
-  default = "1.1.1"
-}
-
 variable "single_nat_gateway" {
   description = "One NAT gateway (cheap, single-AZ egress) instead of one per AZ (resilient)"
   type        = bool
@@ -57,4 +52,8 @@ output "karpenter_node_role_name" {
 
 output "vpc_id" {
   value = module.vpc.vpc_id
+}
+
+output "karpenter_queue_name" {
+  value = module.karpenter.queue_name
 }
