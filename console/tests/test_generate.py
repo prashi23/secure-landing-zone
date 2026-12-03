@@ -172,3 +172,10 @@ def test_web_uses_relative_paths_and_no_innerhtml():
     assert not re.search(r"\.(innerHTML|outerHTML)\b|insertAdjacentHTML|document\.write", js)
     assert re.findall(r'fetch\("([^"]+)"', js) == ["./data.json"]
     assert not re.search(r"https?://(?!www\.w3\.org/2000/svg|localhost)", js)
+
+
+def test_pinned_action_refs_are_shortened():
+    sha = "ed142fd0673e97e23eac54620cfb913e5ce36c25"
+    pinned = generate._short_ref(f"aquasecurity/trivy-action@{sha} # v0.36.0")
+    assert pinned == "aquasecurity/trivy-action@v0.36.0 · pinned"
+    assert generate._short_ref("actions/attest-build-provenance@v2") == "actions/attest-build-provenance@v2"

@@ -250,6 +250,12 @@ def load_live(days: int = 45) -> list[dict]:  # pragma: no cover - needs AWS cre
 
 # --- Supply chain ---------------------------------------------------------------------------
 
+def _short_ref(uses: str) -> str:
+    """owner/action@<40-hex sha> # v1.2.3  ->  owner/action@v1.2.3 · pinned"""
+    m = re.match(r"^([\w./-]+)@[0-9a-f]{40}\s*#\s*(\S+)", uses)
+    return f"{m.group(1)}@{m.group(2)} · pinned" if m else uses
+
+
 STAGES = [  # (stage id, how to recognise the step in image.yaml)
     ("build", r"docker/build-push-action"),
     ("scan", r"aquasecurity/trivy-action"),
@@ -291,7 +297,7 @@ def build_supply_chain() -> dict[str, Any]:
         pipeline.append({
             "stage": stage,
             "name": s.get("name") or s["uses"],
-            "uses": s.get("uses", ""),
+            "uses": _short_ref(s.get("uses", "")),
             "run": s.get("run", ""),
             "runs_on": "main only" if main_only else "pull requests and main",
         })
