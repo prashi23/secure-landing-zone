@@ -140,6 +140,6 @@ jobs:
           sudo install terragrunt /usr/local/bin/terragrunt
       - uses: astral-sh/setup-uv@v6
       - run: make cost-bot-zip
-      - name: apply (units run in dependency order: cluster before karpenter)
+      - name: "apply (units run in dependency order: cluster before karpenter)"
         working-directory: live/${{ env.TARGET_ENV }}
         run: terragrunt run --all -- apply -auto-approve
