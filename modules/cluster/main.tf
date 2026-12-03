@@ -8,6 +8,7 @@
 # after this one (it needs the cluster endpoint to configure the Helm provider).
 
 terraform {
+  required_version = ">= 1.10" # native S3 state locking
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.80" }
   }

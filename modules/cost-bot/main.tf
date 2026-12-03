@@ -1,6 +1,7 @@
 # Daily cost-anomaly bot: EventBridge schedule -> Lambda -> Cost Explorer -> Claude -> Slack.
 
 terraform {
+  required_version = ">= 1.10" # native S3 state locking
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.80" }
   }

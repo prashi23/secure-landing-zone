@@ -1,6 +1,7 @@
 # A hard backstop: email alerts at 50%, 80% and 100% (forecasted) of a monthly budget.
 
 terraform {
+  required_version = ">= 1.10" # native S3 state locking
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.80" }
   }

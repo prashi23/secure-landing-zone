@@ -6,6 +6,7 @@
 #               Protect staging and prod with required reviewers and a main-branch rule.
 
 terraform {
+  required_version = ">= 1.10" # native S3 state locking
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.80" }
   }

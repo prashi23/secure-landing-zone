@@ -3,6 +3,7 @@
 # cluster unit's outputs), so this module only declares what it installs.
 
 terraform {
+  required_version = ">= 1.10" # native S3 state locking
   required_providers {
     helm = { source = "hashicorp/helm", version = "~> 2.16" }
   }
@@ -16,6 +17,9 @@ variable "cluster_endpoint" {
   type = string
 }
 
+# Read by helm_provider.tf, which Terragrunt generates into this unit (live/_envcommon/karpenter.hcl),
+# so tflint cannot see the use from here.
+# tflint-ignore: terraform_unused_declarations
 variable "cluster_certificate_authority_data" {
   description = "Base64 CA bundle; used by the generated Helm provider block"
   type        = string
