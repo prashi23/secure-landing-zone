@@ -1,0 +1,25 @@
+name: cost-bot
+
+on:
+  pull_request:
+    paths: ["cost-bot/**"]
+  push:
+    branches: [main]
+    paths: ["cost-bot/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cost-bot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run ruff check .
+      - run: uv run pytest -q

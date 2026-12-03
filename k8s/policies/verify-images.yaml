@@ -1,0 +1,44 @@
+# Admission control: in the "apps" namespaces, only run images that were
+#   1. signed with Sigstore keyless signing by THIS repo's release workflow, and
+#   2. carry a SLSA build-provenance attestation from GitHub Actions.
+# Anything built on a laptop, or by another repo, is rejected.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-signed-images
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: signed-by-release-workflow
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaceSelector:
+                matchLabels:
+                  supply-chain: enforced
+      verifyImages:
+        - imageReferences:
+            - "ghcr.io/GITHUB_OWNER/*"
+          mutateDigest: true       # pin the running image to the verified digest
+          verifyDigest: true
+          attestors:
+            - entries:
+                - keyless:
+                    issuer: https://token.actions.githubusercontent.com
+                    subject: "https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml@refs/heads/main"
+                    rekor:
+                      url: https://rekor.sigstore.dev
+          attestations:
+            - type: https://slsa.dev/provenance/v1
+              attestors:
+                - entries:
+                    - keyless:
+                        issuer: https://token.actions.githubusercontent.com
+                        subject: "https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml@refs/heads/main"
+              conditions:
+                - all:
+                    - key: "{{ buildDefinition.buildType }}"
+                      operator: Equals
+                      value: "https://actions.github.io/buildtypes/workflow/v1"

@@ -1,0 +1,27 @@
+[project]
+name = "cost-bot"
+version = "0.1.0"
+description = "Daily AWS cost-anomaly detection with plain-English explanations"
+requires-python = ">=3.12"
+dependencies = ["anthropic>=1.0", "httpx>=0.27"]
+# boto3 is provided by the Lambda runtime; installed here only for local runs and tests.
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6", "boto3>=1.35"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cost_bot"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

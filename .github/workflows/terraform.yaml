@@ -1,0 +1,121 @@
+name: terraform
+
+on:
+  pull_request:
+    paths: ["envs/**", "modules/**", "bootstrap/**", "cost-bot/**", ".github/workflows/terraform.yaml"]
+  push:
+    branches: [main]
+    paths: ["envs/**", "modules/**", "cost-bot/**"]
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: 1.11.4
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Build cost-bot zip
+        run: make cost-bot-zip
+      - name: fmt
+        run: terraform fmt -check -recursive
+      - name: validate
+        run: |
+          for dir in bootstrap envs/dev; do
+            terraform -chdir=$dir init -backend=false -input=false
+            terraform -chdir=$dir validate
+          done
+      - uses: terraform-linters/setup-tflint@v4
+      - name: tflint
+        run: tflint --recursive
+      - name: checkov (IaC security scan)
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          framework: terraform,kubernetes,github_actions,dockerfile
+          soft_fail: false
+          skip_check: CKV_TF_1   # module sources are pinned by registry version, not commit hash
+
+  # Runs only when the AWS roles exist (repo variable set after bootstrap).
+  plan:
+    if: github.event_name == 'pull_request' && vars.AWS_PLAN_ROLE_ARN != ''
+    needs: static
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write        # mint the OIDC token; no AWS keys stored anywhere
+      pull-requests: write   # post the plan as a comment
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - uses: astral-sh/setup-uv@v6
+      - run: make cost-bot-zip
+      - name: plan
+        working-directory: envs/dev
+        env:
+          TF_VAR_api_allowed_cidrs: ${{ vars.API_ALLOWED_CIDRS }}
+          TF_VAR_alert_emails: ${{ vars.ALERT_EMAILS }}
+          STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          terraform init -input=false -backend-config="bucket=${STATE_BUCKET}"
+          terraform plan -input=false -lock=false -no-color -out=tfplan | tee plan.txt
+      - name: comment plan
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const plan = fs.readFileSync('envs/dev/plan.txt', 'utf8').slice(-60000);
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: context.issue.number,
+              body: "### terraform plan (envs/dev)\n```\n" + plan + "\n```",
+            });
+
+  apply:
+    if: github.event_name == 'push' && vars.AWS_PLAN_ROLE_ARN != ''
+    needs: static
+    runs-on: ubuntu-latest
+    environment: production   # required reviewers gate this job; the AWS role trusts only this environment
+    permissions:
+      contents: read
+      id-token: write
+    concurrency: terraform-dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - uses: astral-sh/setup-uv@v6
+      - run: make cost-bot-zip
+      - name: apply
+        working-directory: envs/dev
+        env:
+          TF_VAR_api_allowed_cidrs: ${{ vars.API_ALLOWED_CIDRS }}
+          TF_VAR_alert_emails: ${{ vars.ALERT_EMAILS }}
+          STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          terraform init -input=false -backend-config="bucket=${STATE_BUCKET}"
+          terraform apply -input=false -auto-approve
