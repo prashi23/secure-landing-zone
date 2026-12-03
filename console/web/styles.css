@@ -63,7 +63,7 @@ main:focus { outline: none; }
 
 main { padding-top: 32px; padding-bottom: 48px; }
 section { padding: 32px 0; border-top: 1px solid var(--border); }
-section:first-of-type { border-top: 0; padding-top: 0; }
+section:first-of-type { border-top: 0; padding-top: 16px; }
 .status { color: var(--muted); }
 .status.err { color: var(--bad); }
 .status:empty { display: none; }
