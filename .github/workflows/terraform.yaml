@@ -5,7 +5,7 @@ on:
     paths: ["live/**", "modules/**", "bootstrap/**", "cost-bot/**", ".github/workflows/terraform.yaml"]
   push:
     branches: [main]
-    paths: ["live/**", "modules/**", "cost-bot/**"]
+    paths: ["live/**", "modules/**", "bootstrap/**", "cost-bot/**", ".github/workflows/terraform.yaml"]
   workflow_dispatch:
     inputs:
       env:
