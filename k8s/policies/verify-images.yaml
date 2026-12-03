@@ -1,44 +1,51 @@
-# Admission control: in the "apps" namespaces, only run images that were
-#   1. signed with Sigstore keyless signing by THIS repo's release workflow, and
-#   2. carry a SLSA build-provenance attestation from GitHub Actions.
+# Admission control (Kyverno 1.20 ImageValidatingPolicy): in namespaces labelled
+# supply-chain=enforced, only run images that were
+#   1. signed with Sigstore keyless signing by THIS repo's image workflow on main, and
+#   2. carry a SLSA build-provenance attestation from GitHub Actions, signed by the same workflow.
 # Anything built on a laptop, or by another repo, is rejected.
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
 metadata:
   name: verify-signed-images
 spec:
-  validationFailureAction: Enforce
-  webhookTimeoutSeconds: 30
-  rules:
-    - name: signed-by-release-workflow
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaceSelector:
-                matchLabels:
-                  supply-chain: enforced
-      verifyImages:
-        - imageReferences:
-            - "ghcr.io/GITHUB_OWNER/*"
-          mutateDigest: true       # pin the running image to the verified digest
-          verifyDigest: true
-          attestors:
-            - entries:
-                - keyless:
-                    issuer: https://token.actions.githubusercontent.com
-                    subject: "https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml@refs/heads/main"
-                    rekor:
-                      url: https://rekor.sigstore.dev
-          attestations:
-            - type: https://slsa.dev/provenance/v1
-              attestors:
-                - entries:
-                    - keyless:
-                        issuer: https://token.actions.githubusercontent.com
-                        subject: "https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml@refs/heads/main"
-              conditions:
-                - all:
-                    - key: "{{ buildDefinition.buildType }}"
-                      operator: Equals
-                      value: "https://actions.github.io/buildtypes/workflow/v1"
+  validationActions: [Deny]
+  failurePolicy: Fail     # if Kyverno can't verify (webhook down, Rekor unreachable), the pod is refused
+  webhookConfiguration:
+    timeoutSeconds: 30
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+    namespaceSelector:
+      matchLabels:
+        supply-chain: enforced
+  matchImageReferences:
+    - glob: "ghcr.io/GITHUB_OWNER/*"
+  validationConfigurations:
+    mutateDigest: true    # pin the running image to the verified digest
+    verifyDigest: true
+  attestors:
+    - name: releaseWorkflow
+      cosign:
+        keyless:
+          identities:
+            - issuer: https://token.actions.githubusercontent.com
+              subject: "https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml@refs/heads/main"
+        ctlog:
+          url: https://rekor.sigstore.dev
+  attestations:
+    - name: slsa
+      intoto:
+        type: https://slsa.dev/provenance/v1
+  validations:
+    - expression: >-
+        images.containers.map(image, verifyImageSignatures(image, [attestors.releaseWorkflow])).all(n, n > 0)
+      message: "Image is not signed by this repo's image workflow on main."
+    - expression: >-
+        images.containers.map(image, verifyAttestationSignatures(image, attestations.slsa, [attestors.releaseWorkflow])).all(n, n > 0)
+      message: "Image has no SLSA provenance attestation signed by this repo's image workflow."
+    - expression: >-
+        images.containers.map(image, extractPayload(image, attestations.slsa).buildDefinition.buildType == 'https://actions.github.io/buildtypes/workflow/v1').all(ok, ok)
+      message: "SLSA provenance was not produced by a GitHub Actions workflow."

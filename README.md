@@ -30,7 +30,7 @@ An **AWS landing zone** for Kubernetes workloads, with a **secure software suppl
 | State safety | Versioned, KMS-encrypted, TLS-only S3 bucket with native S3 locking (Terraform 1.10+, no DynamoDB) |
 | Kubernetes on AWS | `terraform-aws-modules` VPC + EKS + Karpenter, EKS access entries, Pod Identity |
 | Cost control | Karpenter spot + Graviton + consolidation + hard CPU limit, single NAT option, AWS Budgets |
-| Supply chain (SLSA) | Trivy scan, SPDX SBOM, Sigstore keyless signatures, GitHub build-provenance attestations, Kyverno `verifyImages` admission check |
+| Supply chain (SLSA) | Trivy scan, SPDX SBOM, Sigstore keyless signatures, GitHub build-provenance attestations, Kyverno 1.20 `ImageValidatingPolicy` admission check (fails closed) |
 | Policy as code | checkov + tflint in CI; Terraform variable validation blocks an API open to `0.0.0.0/0` |
 | FinOps + AI | Statistical anomaly detection (z-score plus a minimum dollar change), with Claude writing the explanation, not doing the detection ([cost-bot](cost-bot/)) |
 

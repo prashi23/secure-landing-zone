@@ -306,16 +306,18 @@ def build_supply_chain() -> dict[str, Any]:
     policy = _read("k8s/policies/verify-images.yaml")
     where = "k8s/policies/verify-images.yaml"
     kyverno = {
+        "kind": _search(r"^kind: (\w+)", policy, where).group(1),
         "policy": _search(r"^  name: ([\w-]+)", policy, where).group(1),
-        "action": _search(r"validationFailureAction: (\w+)", policy, where).group(1),
+        "action": _search(r"validationActions: \[(\w+)\]", policy, where).group(1),
+        "failure_policy": _search(r"failurePolicy: (\w+)", policy, where).group(1),
         "namespace_label": "{}: {}".format(
             *_search(r"matchLabels:\n\s+([\w-]+): ([\w-]+)", policy, where).groups()),
-        "images": _search(r'imageReferences:\n\s+- "([^"]+)"', policy, where).group(1),
+        "images": _search(r'matchImageReferences:\n\s+- glob: "([^"]+)"', policy, where).group(1),
         "issuer": _search(r"issuer: (\S+)", policy, where).group(1),
         "subject": _search(r'subject: "([^"]+)"', policy, where).group(1),
-        "rekor": _search(r"rekor:\n\s+url: (\S+)", policy, where).group(1),
-        "attestation_type": _search(r"- type: (https://slsa\.dev/\S+)", policy, where).group(1),
-        "build_type": _search(r'value: "(https://actions\.github\.io/[^"]+)"', policy, where).group(1),
+        "rekor": _search(r"ctlog:\n\s+url: (\S+)", policy, where).group(1),
+        "attestation_type": _search(r"type: (https://slsa\.dev/\S+)", policy, where).group(1),
+        "build_type": _search(r"buildType == '(https://actions\.github\.io/[^']+)'", policy, where).group(1),
         "mutate_digest": "mutateDigest: true" in policy,
         "source": where,
     }

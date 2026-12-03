@@ -295,10 +295,11 @@ function renderSupply(d) {
 
   const k = sc.kyverno;
   document.getElementById("kyverno-note").textContent =
-    `Kyverno policy ${k.policy} (${k.source}). GITHUB_OWNER is a placeholder you replace with your GitHub user.`;
+    `Kyverno ${k.kind} ${k.policy} (${k.source}). GITHUB_OWNER is a placeholder you replace with your GitHub user.`;
   const dl = document.getElementById("kyverno");
   const rows = [
     ["Mode", `${k.action}: unsigned or unverified Pods are rejected`],
+    ["If verification fails to run", k.failure_policy === "Fail" ? "Pod is refused (failurePolicy: Fail)" : `failurePolicy: ${k.failure_policy}`],
     ["Applies to", `Pods in namespaces labelled ${k.namespace_label}`],
     ["Images", k.images],
     ["Trusted issuer", k.issuer],

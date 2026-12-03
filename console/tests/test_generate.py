@@ -136,7 +136,9 @@ def test_supply_chain_order_and_policy(data):
     k = sc["kyverno"]
     assert k["issuer"] == "https://token.actions.githubusercontent.com"
     assert k["subject"].startswith("https://github.com/GITHUB_OWNER/secure-landing-zone/.github/workflows/image.yaml")
-    assert k["action"] == "Enforce"
+    assert (k["kind"], k["action"], k["failure_policy"]) == ("ImageValidatingPolicy", "Deny", "Fail")
+    assert k["images"] == "ghcr.io/GITHUB_OWNER/*" and k["rekor"] == "https://rekor.sigstore.dev"
+    assert k["build_type"] == "https://actions.github.io/buildtypes/workflow/v1" and k["mutate_digest"]
 
 
 def test_guardrail_evidence_is_in_source(data):
