@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash   # turns on pipefail, so a failure piped into tee still fails the step
+
 env:
   IMAGE: ghcr.io/prashi23/sample-app
   SIGNED_TAG: f7c6d59a16c6225089c7f12463da5810042f1f23
@@ -77,6 +81,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
+          set +e
           kubectl -n kyverno logs -l app.kubernetes.io/component=admission-controller --tail=200 > proof/kyverno.log || true
           {
             echo "## Supply-chain run"; echo "Commit \`${GITHUB_SHA}\`"
