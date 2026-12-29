@@ -47,5 +47,5 @@ spec:
         images.containers.map(image, verifyAttestationSignatures(image, attestations.slsa, [attestors.releaseWorkflow])).all(n, n > 0)
       message: "Image has no SLSA provenance attestation signed by this repo's image workflow."
     - expression: >-
-        images.containers.map(image, extractPayload(image, attestations.slsa).buildDefinition.buildType == 'https://actions.github.io/buildtypes/workflow/v1').all(ok, ok)
+        images.containers.map(image, extractPayload(image, attestations.slsa).predicate.buildDefinition.buildType == 'https://actions.github.io/buildtypes/workflow/v1').all(ok, ok)
       message: "SLSA provenance was not produced by a GitHub Actions workflow."
