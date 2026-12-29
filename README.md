@@ -57,6 +57,8 @@ make plan ENV=dev
 make apply ENV=dev && make karpenter-apply ENV=dev
 ```
 
+**Does it work?** See [a real run](docs/proof-run.md) of signature checks and admission, or start the `verify` workflow yourself.
+
 ## Console
 
 ![Console](docs/screenshot.png)
