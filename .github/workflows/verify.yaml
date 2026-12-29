@@ -1,0 +1,92 @@
+# Proof that the supply chain works, on a real (kind) cluster:
+#   1. the published image's signature and SLSA provenance verify, and
+#   2. Kyverno admits that image and rejects one from the same registry path that was never signed.
+# The unsigned image is real: run #2 of the image workflow pushed it, then failed its scan before signing.
+name: verify
+
+on:
+  pull_request:
+    paths: ["k8s/policies/**", ".github/workflows/verify.yaml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/prashi23/sample-app
+  SIGNED_TAG: f7c6d59a16c6225089c7f12463da5810042f1f23
+  UNSIGNED_TAG: 3d6ef2b47b4c24456f9c634fe431ebf5bb4f9015
+  IDENTITY: https://github.com/prashi23/secure-landing-zone/.github/workflows/image.yaml@refs/heads/main
+  ISSUER: https://token.actions.githubusercontent.com
+
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+
+      - name: Verify the signature and provenance
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p proof
+          docker buildx imagetools inspect "$IMAGE:$UNSIGNED_TAG" > proof/unsigned-image.txt   # it exists
+          cosign verify "$IMAGE:$SIGNED_TAG" --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" 2>&1 | tee proof/cosign-verify.txt
+          if cosign verify "$IMAGE:$UNSIGNED_TAG" --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" > proof/cosign-unsigned.txt 2>&1; then
+            echo "expected the unsigned image to fail"; exit 1
+          fi
+          cat proof/cosign-unsigned.txt
+          gh attestation verify "oci://$IMAGE:$SIGNED_TAG" --repo "$GITHUB_REPOSITORY" 2>&1 | tee proof/provenance.txt
+
+      - name: Install Kyverno and the policy
+        run: |
+          kind create cluster --name verify
+          helm repo add kyverno https://kyverno.github.io/kyverno
+          helm upgrade --install kyverno kyverno/kyverno --version 3.10.0 -n kyverno --create-namespace --wait
+          kubectl apply -f k8s/policies/verify-images.yaml
+          kubectl create namespace apps
+          kubectl label namespace apps supply-chain=enforced
+          sleep 20
+
+      - name: The signed image is admitted
+        run: |
+          kubectl -n apps run signed --image="$IMAGE:$SIGNED_TAG" 2>&1 | tee proof/admitted.txt
+          kubectl -n apps get pod signed -o jsonpath='{.spec.containers[0].image}{"\n"}' | tee -a proof/admitted.txt
+
+      - name: The unsigned image is rejected
+        run: |
+          if kubectl -n apps run unsigned --image="$IMAGE:$UNSIGNED_TAG" > proof/rejected.txt 2>&1; then
+            echo "expected Kyverno to reject the unsigned image"; exit 1
+          fi
+          cat proof/rejected.txt
+          grep -q "not signed" proof/rejected.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          kubectl -n kyverno logs -l app.kubernetes.io/component=admission-controller --tail=200 > proof/kyverno.log || true
+          {
+            echo "## Supply-chain run"; echo "Commit \`${GITHUB_SHA}\`"
+            for f in cosign-verify cosign-unsigned provenance admitted rejected; do
+              echo "### $f"; echo '```'; cat "proof/$f.txt"; echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supply-chain-proof
+          path: proof/
+          retention-days: 90
